@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#141414" />
+    <meta
+      name="description"
+      content="Тюнінг Плюс — автозапчастини, товари для тюнінгу та автоаксесуари у Хмельницькому. Підбір за маркою, моделлю та категорією."
+    />
+    <title>Тюнінг Плюс — магазин автотоварів у Хмельницькому</title>
+    <link rel="icon" type="image/jpeg" href="logo.png.jpeg" />
+    <link rel="apple-touch-icon" href="logo.png.jpeg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta
+      property="og:title"
+      content="Тюнінг Плюс — магазин автотоварів у Хмельницькому"
+    />
+    <meta
+      property="og:description"
+      content="Автозапчастини, тюнінг та автоаксесуари. Підбір за маркою, моделлю авто та категорією."
+    />
+    <meta property="og:image" content="logo.png.jpeg" />
+
+    <link rel="stylesheet" href="style.css?v=20261215d" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "AutoPartsStore",
+        "name": "Тюнінг Плюс",
+        "image": "logo.png.jpeg",
+        "telephone": "+380676226161",
+        "priceRange": "₴₴",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "вул. Проскурівського Підпілля, 84/1",
+          "addressLocality": "Хмельницький",
+          "addressCountry": "UA"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#products">Перейти до товарів</a>
+
+    <div class="product-modal" id="productModal" aria-hidden="true">
+      <div class="product-modal-box" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+        <button
+          type="button"
+          class="product-modal-close"
+          id="closeProductModal"
+          aria-label="Закрити"
+        >
+          ✕
+        </button>
+        <div class="product-modal-grid">
+          <div class="product-modal-img-wrap">
+            <img
+              id="modalProductImg"
+              alt=""
+              title="Натисніть, щоб відкрити картинку"
+            />
+            <span class="product-modal-hint">Натисніть на фото, щоб збільшити</span>
+          </div>
+          <div class="product-modal-info">
+            <span class="product-modal-cat" id="modalProductCat"></span>
+            <h2 id="modalProductTitle"></h2>
+            <p class="product-modal-fitment" id="modalProductFitment"></p>
+            <div class="product-modal-price" id="modalProductPrice"></div>
+            <p class="product-modal-desc" id="modalProductDesc"></p>
+            <button type="button" class="add-cart" id="modalAddCart">
+              Додати в кошик
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lightbox" id="imageLightbox" aria-hidden="true">
+      <button
+        type="button"
+        class="lightbox-close"
+        id="closeLightbox"
+        aria-label="Закрити фото"
+      >
+        ✕
+      </button>
+      <img id="lightboxImg" alt="" />
+    </div>
+
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <span class="top-address">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21s-6-5.35-6-11a6 6 0 1 1 12 0c0 5.65-6 11-6 11z" />
+            <circle cx="12" cy="10" r="2.2" />
+          </svg>
+          <span>м. Хмельницький, вул. Проскурівського Підпілля, 84/1</span>
+        </span>
+        <a href="tel:+380676226161" class="top-phone">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+            />
+          </svg>
+          <span>+380 (67) 622-61-61</span>
+        </a>
+        <div class="top-links">
+          <button type="button" id="openFav" class="top-action" aria-controls="favPanel">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+              />
+            </svg>
+            <span>Обране</span> <b id="favCount">0</b>
+          </button>
+          <button type="button" id="openCart" class="top-action" aria-controls="cartPanel">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9" cy="21" r="1.5" />
+              <circle cx="20" cy="21" r="1.5" />
+              <path
+                d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+              />
+            </svg>
+            <span>Кошик</span> <b id="cartCount">0</b>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="#home">
+          <img class="logo-img" src="logo.png.jpeg" alt="Логотип Тюнінг Плюс" />
+          <span>ТЮНІНГ<br />ПЛЮС</span>
+        </a>
+        <button
+          type="button"
+          class="mobile-menu"
+          id="menuToggle"
+          aria-label="Відкрити меню"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <svg class="ui-icon lg" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <nav id="mainNav" aria-label="Основна навігація">
+          <a class="active" href="#home">Головна</a>
+          <a href="#catalog" class="nav-catalog">
+            <span>Каталог</span>
+            <svg class="ui-icon sm" viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </a>
+          <a href="#guide">Підбір</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contacts">Контакти</a>
+        </nav>
+        <form class="search" id="searchForm" role="search">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Назва, фірма або артикул..."
+            aria-label="Пошук товарів"
+            autocomplete="off"
+          />
+          <button type="submit" id="searchBtn" aria-label="Знайти">
+            <svg class="ui-icon md" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </button>
+        </form>
+        <div class="header-icons">
+          <button type="button" id="headerFav" aria-label="Обране" aria-controls="favPanel">
+            <svg class="ui-icon md" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+              />
+            </svg>
+            <sup id="favBubble" hidden>0</sup>
+          </button>
+          <button type="button" id="headerCart" aria-label="Кошик" aria-controls="cartPanel">
+            <svg class="ui-icon md" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9" cy="21" r="1.5" />
+              <circle cx="20" cy="21" r="1.5" />
+              <path
+                d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+              />
+            </svg>
+            <sup id="cartBubble">0</sup>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-selector" id="home">
+        <div class="hero-bg"></div>
+        <div class="container hero-selector-content">
+          <div class="hero-top-copy">
+            <p class="eyebrow">ТЮНІНГ ПЛЮС • ХМЕЛЬНИЦЬКИЙ</p>
+            <h1>Підбір автотоварів за маркою, моделлю та категорією</h1>
+            <p class="hero-sub">
+              Оберіть марку, уточніть модель і роки випуску всередині списку,
+              оберіть категорію або натисніть «Показати всі товари»
+            </p>
+          </div>
+
+          <div class="selector-card">
+            <form class="selector-form-3" id="guidedSearchForm">
+              <div class="selector-field car-picker-wrap" id="carPickerWrap">
+                <label for="carPickerTrigger">Марка та модель авто</label>
+                <div class="car-picker-box">
+                  <button
+                    type="button"
+                    class="car-picker-trigger"
+                    id="carPickerTrigger"
+                    aria-expanded="false"
+                    aria-haspopup="listbox"
+                    aria-controls="carPickerDropdown"
+                  >
+                    <span id="carPickerLabel">Оберіть марку або модель</span>
+                    <span class="picker-caret" aria-hidden="true">⌄</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="car-clear-btn"
+                    id="clearCarBtn"
+                    aria-label="Очистити вибір авто"
+                    title="Очистити авто"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                <div
+                  class="picker-dropdown car-picker-dropdown"
+                  id="carPickerDropdown"
+                  role="listbox"
+                  aria-label="Марки та моделі авто"
+                >
+                  <div class="picker-search-box">
+                    <span class="picker-search-icon" aria-hidden="true">⌕</span>
+                    <input
+                      type="search"
+                      id="carFilterInput"
+                      placeholder="Пошук марки або моделі..."
+                      aria-label="Пошук марки або моделі"
+                      autocomplete="off"
+                    />
+                  </div>
+                  <div class="car-drill-body" id="carDrillBody"></div>
+                </div>
+              </div>
+
+              <div class="selector-field cat-picker-wrap" id="catPickerWrap">
+                <label for="catPickerTrigger">Категорія та підкатегорія</label>
+                <button
+                  type="button"
+                  class="cat-picker-trigger"
+                  id="catPickerTrigger"
+                  aria-expanded="false"
+                  aria-haspopup="listbox"
+                  aria-controls="catPickerDropdown"
+                >
+                  <span id="catPickerLabel">Категорія та підкатегорія</span>
+                  <span class="picker-caret" aria-hidden="true">⌄</span>
+                </button>
+
+                <div
+                  class="picker-dropdown cat-picker-dropdown"
+                  id="catPickerDropdown"
+                  role="listbox"
+                  aria-label="Категорії товарів"
+                >
+                  <button type="button" class="cat-all-banner" id="pickAllCategoriesBtn">
+                    <div>
+                      <strong>Показати всі товари</strong>
+                      <small>Категорію та підпункт можна не вибирати</small>
+                    </div>
+                    <span class="cat-all-arrow" aria-hidden="true">›</span>
+                  </button>
+
+                  <div class="picker-search-box">
+                    <span class="picker-search-icon" aria-hidden="true">⌕</span>
+                    <input
+                      type="search"
+                      id="catFilterInput"
+                      placeholder="Пошук категорії або підкатегорії..."
+                      aria-label="Пошук категорії або підкатегорії"
+                      autocomplete="off"
+                    />
+                  </div>
+
+                  <div class="cat-car-context">
+                    <span class="cat-car-badge" aria-hidden="true">🚗</span>
+                    <div>
+                      <strong>Для вашого авто</strong>
+                      <small id="catCarContextName">Усі авто / універсально</small>
+                    </div>
+                  </div>
+
+                  <div class="cat-tree-list" id="catTreeList"></div>
+                </div>
+              </div>
+
+              <button type="submit" class="selector-submit" id="runGuidedSearchBtn">
+                ПОКАЗАТИ ТОВАРИ
+              </button>
+            </form>
+
+            <div class="selector-footer-bar">
+              <span class="selector-hint" id="draftSummaryText">
+                Оберіть марку та модель або натисніть «Показати товари».
+              </span>
+              <button type="button" class="reset-filter-btn" id="resetAllSearchBtn">
+                Скинути все
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container section quick-jump-section" id="catalog">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow brown">ШВИДКИЙ ПЕРЕХІД</p>
+            <h2>Категорії товарів</h2>
+          </div>
+          <span class="rule"></span>
+          <button type="button" class="plain-link" data-quick-all>
+            <span>Показати всі товари</span>
+            <svg class="ui-icon sm" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="quick-cats-grid">
+          <button type="button" class="quick-cat-pill" data-quick-all>
+            <span>Автозапчастини</span>
+            <b aria-hidden="true">›</b>
+          </button>
+          <button type="button" class="quick-cat-pill" data-quick-cat="exterior">
+            <span>Тюнінг</span>
+            <b aria-hidden="true">›</b>
+          </button>
+          <button type="button" class="quick-cat-pill" data-quick-cat="interior">
+            <span>Автоаксесуари</span>
+            <b aria-hidden="true">›</b>
+          </button>
+          <button type="button" class="quick-cat-pill" data-quick-query="масло">
+            <span>Масла та фільтри</span>
+            <b aria-hidden="true">›</b>
+          </button>
+          <button type="button" class="quick-cat-pill" data-quick-query="шини">
+            <span>Шини та диски</span>
+            <b aria-hidden="true">›</b>
+          </button>
+          <button type="button" class="quick-cat-pill" data-quick-query="хімія">
+            <span>Автохімія</span>
+            <b aria-hidden="true">›</b>
+          </button>
+          <button type="button" class="quick-cat-pill" data-quick-cat="led_lamps">
+            <span>LED лампи</span>
+            <b aria-hidden="true">›</b>
+          </button>
+          <button type="button" class="quick-cat-pill" data-quick-query="килимки">
+            <span>Килимки салону</span>
+            <b aria-hidden="true">›</b>
+          </button>
+        </div>
+      </section>
+
+      <section class="container section products-section" id="products">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow brown">РЕЗУЛЬТАТИ ПОШУКУ</p>
+            <h2 id="productsHeading">Популярні товари</h2>
+          </div>
+          <span class="rule"></span>
+          <select id="sortSelect" class="sort-select" aria-label="Сортування товарів">
+            <option value="default">За популярністю</option>
+            <option value="price-asc">Спочатку дешевші</option>
+            <option value="price-desc">Спочатку дорожчі</option>
+            <option value="title-asc">За назвою</option>
+          </select>
+          <span id="resultInfo" class="result-info" aria-live="polite">Каталог товарів</span>
+        </div>
+
+        <div class="brand-refine-bar" id="brandRefineBar">
+          <div class="brand-refine-top">
+            <div class="brand-refine-title">
+              <span>Фірма / бренд у результатах:</span>
+              <strong id="activeBrandLabel">Усі фірми</strong>
+            </div>
+            <div class="brand-refine-controls">
+              <select
+                id="resultBrandSelect"
+                class="result-brand-select"
+                aria-label="Змінити фірму"
+              >
+                <option value="">Усі фірми</option>
+              </select>
+              <button
+                type="button"
+                class="expand-toggle-btn"
+                id="toggleOtherBrandsBtn"
+                aria-expanded="false"
+                aria-controls="otherBrandsPanel"
+              >
+                Інші бренди
+              </button>
+            </div>
+          </div>
+
+          <div class="brand-chips" id="resultBrandChips"></div>
+
+          <div class="other-brands-panel" id="otherBrandsPanel" hidden>
+            <div class="other-brands-head">
+              <span>Бренди без товарів у поточній вибірці (сховані):</span>
+            </div>
+            <div class="brand-chips" id="otherBrandChips"></div>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+        <div class="empty-box" id="emptyState" hidden>
+          <p>Товарів за таким поєднанням фільтрів не знайдено.</p>
+          <button type="button" class="dark-button" data-reset-all>
+            Показати всі товари
+          </button>
+        </div>
+      </section>
+
+      <section class="container section showcase-section" id="top-products">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow brown">ХІТИ ПРОДАЖІВ</p>
+            <h2>Топ товари</h2>
+          </div>
+          <span class="rule"></span>
+          <span class="result-info">Найчастіше обирають</span>
+        </div>
+
+        <div class="product-grid" id="topProductsGrid"></div>
+      </section>
+
+      <section class="container section showcase-section" id="new-products">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow brown">СВІЖІ НАДХОДЖЕННЯ</p>
+            <h2>Новинки</h2>
+          </div>
+          <span class="rule"></span>
+          <span class="result-info">Оновлений асортимент</span>
+        </div>
+
+        <div class="product-grid" id="newProductsGrid"></div>
+      </section>
+
+      <section id="popular-queries" class="popular-queries-section">
+        <div class="container">
+          <span class="popular-queries-eyebrow">ЧАСТО ШУКАЮТЬ</span>
+          <div class="popular-queries-head">
+            <h2 class="popular-queries-title">Популярні запити</h2>
+            <div class="popular-queries-line" aria-hidden="true"></div>
+            <span class="popular-queries-hint">Швидкий пошук</span>
+          </div>
+
+          <div class="popular-queries-tags">
+            <button type="button" class="popular-query-chip" data-quick-query="H7">
+              LED H7
+            </button>
+            <button type="button" class="popular-query-chip" data-quick-query="H4">
+              LED H4
+            </button>
+            <button type="button" class="popular-query-chip" data-quick-query="Міні-лінзи">
+              Міні-лінзи
+            </button>
+            <button type="button" class="popular-query-chip" data-quick-query="Audi">
+              Audi
+            </button>
+            <button type="button" class="popular-query-chip" data-quick-query="Вихлоп">
+              Вихлоп
+            </button>
+            <button type="button" class="popular-query-chip" data-quick-query="Сплітер">
+              Сплітер
+            </button>
+            <button type="button" class="popular-query-chip" data-quick-query="Педалі">
+              Педалі
+            </button>
+            <button type="button" class="popular-query-chip" data-quick-query="K12">
+              K12
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="container section" id="guide">
+        <div class="info-panel">
+          <p class="eyebrow brown">ПРО МАГАЗИН</p>
+          <h2>Тюнінг Плюс у Хмельницькому</h2>
+          <p>
+            Тюнінг Плюс — магазин автозапчастин, товарів для тюнінгу та
+            автоаксесуарів за адресою вул. Проскурівського Підпілля, 84/1.
+            Допомагаємо підібрати потрібні позиції для обслуговування, світла,
+            підвіски та комфорту в салоні без зайвої витрати часу.
+          </p>
+          <p>
+            Після оформлення заявки менеджер перевіряє наявність і надсилає
+            реквізити для оплати в Telegram або Viber, а також підказує щодо
+            сумісності за моделлю авто або VIN-кодом.
+          </p>
+
+          <h3 class="info-subtitle">Як працює підбір</h3>
+          <ol class="steps-list">
+            <li>
+              <b>Оберіть марку та модель авто</b> — натисніть на марку у списку,
+              щоб перейти до конкретних моделей і років випуску.
+            </li>
+            <li>
+              <b>Відкрийте «Категорія та підкатегорія»</b> — оберіть потрібну
+              групу чи підпункт або одразу натисніть «Показати всі товари».
+            </li>
+            <li>
+              <b>Уточніть фірму в результатах</b> — у панелі над товарами можна
+              обрати або змінити виробника чи повернутися до усіх фірм.
+            </li>
+            <li>
+              <b>Оформіть заявку через кошик</b> — залиште контакти й за
+              бажанням VIN-код або рік випуску авто.
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="container section" id="faq">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow brown">ДОВІДКА</p>
+            <h2>Поширені запитання</h2>
+          </div>
+          <span class="rule"></span>
+          <span class="result-info">Відповіді клієнтам</span>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Як перевірити чи підійде деталь до мого авто?</summary>
+            <p>
+              У коментарі до замовлення вкажіть марку, модель, рік випуску або
+              VIN-код — менеджер звірить параметри перед відправкою.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Чи списується оплата одразу на сайті?</summary>
+            <p>
+              Ні. Спочатку ми перевіряємо наявність товару й надсилаємо
+              реквізити для оплати у Telegram або Viber.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Чи можна забрати замовлення самостійно?</summary>
+            <p>
+              Так, ви можете звернутися до нашого магазину у Хмельницькому на
+              вул. Проскурівського Підпілля, 84/1 або узгодити доставку по
+              Україні.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              Що робити, якщо заявка надіслана, але ще немає відповіді?
+            </summary>
+            <p>
+              Якщо з вами не зв'язалися протягом 2 днів — надішліть заявку ще
+              раз або зателефонуйте нам за номерами +380 (67) 622-61-61 чи +380
+              (97) 176-74-25.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="contacts" id="contacts">
+        <div class="container footer-grid">
+          <div class="footer-brand">
+            <a class="logo footer-logo" href="#home">
+              <img class="logo-img" src="logo.png.jpeg" alt="Логотип Тюнінг Плюс" />
+              <span>ТЮНІНГ<br />ПЛЮС</span>
+            </a>
+            <p class="tagline">Якість. Стиль. Надійність.</p>
+            <p class="footer-note">
+              Підбір автозапчастин, світла, елементів тюнінгу та автоаксесуарів
+              під ваше авто.
+            </p>
+            <p class="footer-legal">ФОП Малярчук Ірина Володимирівна</p>
+            <p class="footer-address">
+              м. Хмельницький,<br />вул. Проскурівського Підпілля, 84/1
+            </p>
+            <a
+              class="map-link"
+              target="_blank"
+              rel="noopener"
+              href="https://www.google.com/maps/search/?api=1&query=Хмельницький%2C+вулиця+Проскурівського+Підпілля%2C+84%2F1"
+              >Дивитись на карті</a
+            >
+          </div>
+
+          <div>
+            <h3>Контакти</h3>
+            <p class="contact-hint">
+              Зв'язатися з нами можна по дзвінку, поштою або в месенджерах:
+            </p>
+            <div class="phone-list">
+              <a href="tel:+380971767425" class="top-phone">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                  />
+                </svg>
+                <span>+380 (97) 176-74-25</span>
+              </a>
+              <a href="tel:+380676226161" class="top-phone">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                  />
+                </svg>
+                <span>+380 (67) 622-61-61</span>
+              </a>
+              <a href="mailto:tuningplus@example.com" class="top-phone">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+                <span>tuningplus@example.com</span>
+              </a>
+            </div>
+            <div class="messengers">
+              <a href="https://t.me/+380971767425" target="_blank" rel="noopener">Telegram</a>
+              <a href="https://invite.viber.com/?number=380971767425" target="_blank" rel="noopener">Viber</a>
+              <a href="https://wa.me/380971767425" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+          </div>
+
+          <div>
+            <h3>Марки авто</h3>
+            <p class="brands-list">
+              Volkswagen, Audi, BMW, Mercedes-Benz, Skoda, Toyota, Hyundai, KIA,
+              Mazda, Ford, Renault, Citroen та інші.
+            </p>
+            <p class="brands-note">
+              Підбираємо запчастини, тюнінг та аксесуари за маркою, моделлю і
+              VIN-кодом.
+            </p>
+          </div>
+
+          <div>
+            <h3>Клієнтам</h3>
+            <ul class="footer-links arrow-links">
+              <li><a href="about.html">Про компанію</a></li>
+              <li><a href="info.html">Інформація для клієнтів</a></li>
+              <li><a href="delivery.html">Доставка і оплата</a></li>
+              <li><a href="offer.html">Публічна оферта</a></li>
+              <li><a href="privacy.html">Політика конфіденційності</a></li>
+              <li><a href="warranty.html">Гарантійні зобов'язання</a></li>
+              <li><a href="returns.html">Повернення товару</a></li>
+              <li><a href="certificates.html">Сертифікати</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="copyright">
+          © 2026 Тюнінг Плюс • ФОП Малярчук Ірина Володимирівна. Усі права
+          захищено.
+        </div>
+      </section>
+    </main>
+
+    <div class="backdrop" id="backdrop"></div>
+
+    <aside class="side-panel" id="cartPanel" aria-label="Кошик" aria-hidden="true">
+      <div class="panel-head">
+        <h2>Ваш кошик</h2>
+        <button type="button" class="close-panel" data-close aria-label="Закрити кошик">
+          <svg class="ui-icon md" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="panel-body" id="cartItems"></div>
+      <div class="panel-foot">
+        <div class="sum"><span>Разом</span><b id="cartTotal">0 грн</b></div>
+        <button type="button" class="dark-button full" id="checkoutBtn">
+          Оформити замовлення
+        </button>
+        <small>Заявка надішлеться менеджеру в Telegram.</small>
+      </div>
+    </aside>
+
+    <aside class="side-panel" id="favPanel" aria-label="Обране" aria-hidden="true">
+      <div class="panel-head">
+        <h2>Обране</h2>
+        <button type="button" class="close-panel" data-close aria-label="Закрити обране">
+          <svg class="ui-icon md" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="panel-body" id="favItems"></div>
+    </aside>
+
+    <div
+      class="modal"
+      id="checkoutModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="checkoutTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-box">
+        <button
+          type="button"
+          class="close-panel modal-x"
+          data-modal-close
+          aria-label="Закрити вікно"
+        >
+          <svg class="ui-icon md" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <p class="eyebrow brown">ЗАМОВЛЕННЯ</p>
+        <h2 id="checkoutTitle">Залишити заявку</h2>
+        <p class="result-info">
+          Заповніть контакти — ми зв'яжемося для уточнення замовлення.
+        </p>
+        <form id="checkoutForm">
+          <label for="order-name">Ім'я <span class="req">*</span></label>
+          <input
+            id="order-name"
+            required
+            name="name"
+            placeholder="Ваше ім'я"
+            autocomplete="name"
+            maxlength="80"
+          />
+
+          <label for="order-phone">Телефон <span class="req">*</span></label>
+          <input
+            id="order-phone"
+            required
+            name="phone"
+            type="tel"
+            inputmode="tel"
+            placeholder="+380..."
+            autocomplete="tel"
+            maxlength="25"
+          />
+
+          <label for="order-comment">Коментар</label>
+          <textarea
+            id="order-comment"
+            name="comment"
+            rows="3"
+            placeholder="Модель авто, рік, VIN-код або побажання"
+            maxlength="1000"
+          ></textarea>
+
+          <label class="consent-row">
+            <input type="checkbox" name="consent" required />
+            <span>
+              Погоджуюсь з умовами
+              <a href="offer.html">публічної оферти</a>
+              та
+              <a href="privacy.html">політики конфіденційності</a>
+              <span class="req">*</span>
+            </span>
+          </label>
+
+          <input
+            type="text"
+            name="company"
+            class="hp-field"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
+
+          <button type="submit" class="dark-button full">Підтвердити</button>
+          <p class="checkout-note">
+            Оплата на сайті не списується — після перевірки наявності товару
+            реквізити надішлемо в Telegram або Viber.
+          </p>
+        </form>
+        <div id="formMessage" class="success-message" role="status" aria-live="polite" hidden></div>
+      </div>
+    </div>
+
+    <div class="quick-contact" id="quickContact" aria-label="Швидкий зв'язок">
+      <div class="quick-contact-pill" id="quickContactMenu">
+        <a
+          href="tel:+380676226161"
+          class="qc-btn qc-phone"
+          aria-label="Зателефонувати"
+          title="Зателефонувати"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+            />
+          </svg>
+        </a>
+
+        <a
+          href="https://t.me/+380971767425"
+          target="_blank"
+          rel="noopener"
+          class="qc-btn qc-tg"
+          aria-label="Написати в Telegram"
+          title="Telegram"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M21.5 4.5L2.8 11.7c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.2-.5-1.7-1.8-1.2z"
+            />
+          </svg>
+        </a>
+
+        <a
+          href="https://invite.viber.com/?number=380971767425"
+          target="_blank"
+          rel="noopener"
+          class="qc-btn qc-viber"
+          aria-label="Написати у Viber"
+          title="Viber"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M19.5 3.5h-15A2.5 2.5 0 0 0 2 6v10a2.5 2.5 0 0 0 2.5 2.5H7v3.2l3.8-3.2h8.7A2.5 2.5 0 0 0 22 16V6a2.5 2.5 0 0 0-2.5-2.5z"
+            />
+          </svg>
+        </a>
+      </div>
+      <button
+        type="button"
+        class="qc-btn qc-toggle"
+        id="quickContactToggle"
+        aria-expanded="true"
+        aria-controls="quickContactMenu"
+        aria-label="Швидкий зв'язок"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <noscript>
+      <p class="noscript-note">
+        Для роботи каталогу, кошика та підбору товарів увімкніть JavaScript у
+        браузері.
+      </p>
+    </noscript>
+
+    <script src="cars-data.js?v=20261215" defer></script>
+    <script src="script.js?v=20261215b" defer></script>
+  </body>
+</html>

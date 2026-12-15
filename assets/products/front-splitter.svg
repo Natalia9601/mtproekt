@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Сплітер переднього бампера">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fcfcfd"/>
+      <stop offset="1" stop-color="#e7eaef"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f3f46"/>
+      <stop offset=".35" stop-color="#18181b"/>
+      <stop offset=".8" stop-color="#09090b"/>
+      <stop offset="1" stop-color="#27272a"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="420" fill="url(#bg)"/>
+  <circle cx="320" cy="210" r="175" fill="#ea580c" opacity=".05"/>
+  <ellipse cx="320" cy="318" rx="210" ry="22" fill="#0f172a" opacity=".12"/>
+
+  <g>
+    <path d="M96 232 C 180 178 460 178 544 232 L 528 268 C 448 224 192 224 112 268 Z" fill="url(#gloss)"/>
+    <path d="M104 236 C 190 186 450 186 536 236" fill="none" stroke="#52525b" stroke-width="5" stroke-linecap="round"/>
+    <path d="M112 248 C 196 202 444 202 528 248" fill="none" stroke="url(#shine)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M120 264 C 200 224 440 224 520 264" fill="none" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round"/>
+
+    <g fill="#111113" stroke="#3f3f46" stroke-width="3">
+      <path d="M96 232 L 78 214 L 84 250 L 100 266 Z"/>
+      <path d="M544 232 L 562 214 L 556 250 L 540 266 Z"/>
+      <path d="M196 214 L 184 196 L 182 222 Z"/>
+      <path d="M444 214 L 456 196 L 458 222 Z"/>
+    </g>
+
+    <g fill="#27272a">
+      <circle cx="140" cy="256" r="4"/>
+      <circle cx="500" cy="256" r="4"/>
+    </g>
+    <path d="M300 196 L 340 196" stroke="#ea580c" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+  </g>
+</svg>

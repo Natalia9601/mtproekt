@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Автомайстерня Тюнінг Плюс">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0b0e"/>
+      <stop offset=".55" stop-color="#14171d"/>
+      <stop offset="1" stop-color="#1e232c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ea580c" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#ea580c" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#ea580c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset=".35" stop-color="#94a3b8"/>
+      <stop offset=".6" stop-color="#e2e8f0"/>
+      <stop offset="1" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="tire" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#27272a"/>
+      <stop offset=".5" stop-color="#09090b"/>
+      <stop offset="1" stop-color="#18181b"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ea580c" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#ea580c" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#fb923c" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="hex" width="46" height="40" patternUnits="userSpaceOnUse">
+      <path d="M23 1 L44 12 L44 30 L23 41 L2 30 L2 12 Z" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="360" fill="url(#bg)"/>
+  <rect width="1200" height="360" fill="url(#hex)"/>
+  <ellipse cx="930" cy="180" rx="420" ry="260" fill="url(#glow)"/>
+
+  <g opacity=".5">
+    <path d="M-40 96 L360 36" stroke="url(#beam)" stroke-width="2"/>
+    <path d="M-40 140 L300 88" stroke="url(#beam)" stroke-width="1.4"/>
+    <path d="M-40 250 L240 210" stroke="url(#beam)" stroke-width="1.2"/>
+  </g>
+
+  <g transform="translate(932 196)">
+    <ellipse cx="0" cy="136" rx="180" ry="20" fill="#000000" opacity=".45"/>
+    <circle r="158" fill="url(#tire)"/>
+    <circle r="158" fill="none" stroke="#2f3540" stroke-width="10"/>
+    <circle r="126" fill="none" stroke="#0b0c0f" stroke-width="6"/>
+    <circle r="120" fill="#14171d" stroke="#3f4653" stroke-width="3"/>
+
+    <g>
+      <path d="M-96 -66 A 118 118 0 0 1 66 -96 L 52 -70 A 90 90 0 0 0 -74 -48 Z" fill="#ea580c"/>
+      <path d="M-58 -96 A 118 118 0 0 0 -110 -18 L -82 -20 A 90 90 0 0 1 -44 -74 Z" fill="#c2410c" opacity=".85"/>
+    </g>
+
+    <g stroke="url(#rim)" stroke-width="15" stroke-linecap="round">
+      <path d="M0 -104 L0 -26"/>
+      <path d="M74 -74 L20 -18"/>
+      <path d="M104 0 L26 0"/>
+      <path d="M74 74 L20 18"/>
+      <path d="M0 104 L0 26"/>
+      <path d="M-74 74 L-20 18"/>
+      <path d="M-104 0 L-26 0"/>
+      <path d="M-74 -74 L-20 -18"/>
+    </g>
+    <g stroke="#64748b" stroke-width="4" stroke-linecap="round" opacity=".8">
+      <path d="M37 -97 L11 -26"/>
+      <path d="M97 -37 L24 -10"/>
+      <path d="M97 37 L24 10"/>
+      <path d="M37 97 L11 26"/>
+      <path d="M-37 97 L-11 26"/>
+      <path d="M-97 37 L-24 10"/>
+      <path d="M-97 -37 L-24 -10"/>
+      <path d="M-37 -97 L-11 -26"/>
+    </g>
+
+    <circle r="40" fill="#1f232b" stroke="#525a68" stroke-width="4"/>
+    <circle r="17" fill="#0b0c0f" stroke="#94a3b8" stroke-width="3"/>
+    <g fill="#cbd5e1">
+      <circle cx="0" cy="-27" r="3.4"/>
+      <circle cx="19" cy="-19" r="3.4"/>
+      <circle cx="27" cy="0" r="3.4"/>
+      <circle cx="19" cy="19" r="3.4"/>
+      <circle cx="0" cy="27" r="3.4"/>
+      <circle cx="-19" cy="19" r="3.4"/>
+      <circle cx="-27" cy="0" r="3.4"/>
+      <circle cx="-19" cy="-19" r="3.4"/>
+    </g>
+  </g>
+
+  <g opacity=".55">
+    <circle cx="932" cy="196" r="196" fill="none" stroke="#2a303a" stroke-width="2" stroke-dasharray="3 14"/>
+  </g>
+
+  <g fill="#ea580c">
+    <rect x="72" y="150" width="8" height="8" rx="2"/>
+    <rect x="88" y="150" width="8" height="8" rx="2" opacity=".7"/>
+    <rect x="104" y="150" width="8" height="8" rx="2" opacity=".4"/>
+  </g>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Спортивна решітка радіатора">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fcfcfd"/>
+      <stop offset="1" stop-color="#e7eaef"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3f3f46"/>
+      <stop offset=".4" stop-color="#18181b"/>
+      <stop offset="1" stop-color="#09090b"/>
+    </linearGradient>
+    <pattern id="mesh" width="30" height="26" patternUnits="userSpaceOnUse">
+      <path d="M15 1 L28 8 L28 20 L15 27 L2 20 L2 8 Z" fill="none" stroke="#52525b" stroke-width="2.4"/>
+    </pattern>
+    <pattern id="meshGlow" width="30" height="26" patternUnits="userSpaceOnUse">
+      <path d="M15 1 L28 8 L28 20 L15 27 L2 20 L2 8 Z" fill="none" stroke="#ffffff" stroke-width="1" opacity=".18"/>
+    </pattern>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset=".4" stop-color="#ffffff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="420" fill="url(#bg)"/>
+  <circle cx="320" cy="200" r="175" fill="#ea580c" opacity=".05"/>
+  <ellipse cx="320" cy="340" rx="190" ry="20" fill="#0f172a" opacity=".12"/>
+
+  <g>
+    <rect x="156" y="96" width="328" height="228" rx="46" fill="url(#frame)"/>
+    <rect x="176" y="116" width="288" height="188" rx="32" fill="#0a0a0c"/>
+    <rect x="176" y="116" width="288" height="188" rx="32" fill="url(#mesh)"/>
+    <rect x="176" y="116" width="288" height="188" rx="32" fill="url(#meshGlow)"/>
+    <rect x="176" y="116" width="288" height="188" rx="32" fill="url(#sheen)" opacity=".5"/>
+
+    <rect x="212" y="146" width="200" height="12" rx="6" fill="#27272a"/>
+    <rect x="212" y="168" width="200" height="12" rx="6" fill="#27272a"/>
+    <path d="M212 146 H412" stroke="#52525b" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+
+    <g fill="#3f3f46">
+      <circle cx="192" cy="132" r="4"/>
+      <circle cx="448" cy="132" r="4"/>
+      <circle cx="192" cy="288" r="4"/>
+      <circle cx="448" cy="288" r="4"/>
+    </g>
+    <path d="M186 110 C 280 92 360 92 454 110" fill="none" stroke="#52525b" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+  </g>
+</svg>

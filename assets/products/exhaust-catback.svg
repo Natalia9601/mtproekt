@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Спортивна вихлопна система cat-back">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fcfcfd"/>
+      <stop offset="1" stop-color="#e7eaef"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset=".22" stop-color="#cbd5e1"/>
+      <stop offset=".5" stop-color="#94a3b8"/>
+      <stop offset=".72" stop-color="#e2e8f0"/>
+      <stop offset="1" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="steelH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#94a3b8"/>
+      <stop offset=".3" stop-color="#f1f5f9"/>
+      <stop offset=".55" stop-color="#cbd5e1"/>
+      <stop offset="1" stop-color="#64748b"/>
+    </linearGradient>
+    <radialGradient id="hole" cx=".5" cy=".4" r=".65">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset=".7" stop-color="#1f2937"/>
+      <stop offset="1" stop-color="#4b5563"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="640" height="420" fill="url(#bg)"/>
+  <circle cx="320" cy="200" r="175" fill="#ea580c" opacity=".05"/>
+  <ellipse cx="320" cy="340" rx="210" ry="20" fill="#0f172a" opacity=".1"/>
+
+  <g>
+    <path d="M78 250 C 120 250 130 222 170 222" fill="none" stroke="url(#steelH)" stroke-width="30" stroke-linecap="round"/>
+    <path d="M78 250 C 120 250 130 222 170 222" fill="none" stroke="#f8fafc" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+
+    <rect x="168" y="176" width="216" height="92" rx="44" fill="url(#steel)"/>
+    <ellipse cx="170" cy="222" rx="18" ry="46" fill="#94a3b8"/>
+    <ellipse cx="384" cy="222" rx="18" ry="46" fill="#cbd5e1"/>
+    <path d="M214 179 C 250 168 320 168 350 180" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".65"/>
+    <path d="M214 265 C 255 274 320 274 352 264" fill="none" stroke="#475569" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+
+    <path d="M384 208 C 424 200 440 196 470 196" fill="none" stroke="url(#steelH)" stroke-width="24" stroke-linecap="round"/>
+    <path d="M384 240 C 424 252 440 258 470 258" fill="none" stroke="url(#steelH)" stroke-width="24" stroke-linecap="round"/>
+
+    <g>
+      <rect x="466" y="180" width="82" height="32" rx="15" fill="url(#steelH)"/>
+      <ellipse cx="548" cy="196" rx="10" ry="16" fill="url(#hole)"/>
+      <ellipse cx="548" cy="196" rx="6" ry="10" fill="#0b1220"/>
+      <rect x="466" y="242" width="82" height="32" rx="15" fill="url(#steelH)"/>
+      <ellipse cx="548" cy="258" rx="10" ry="16" fill="url(#hole)"/>
+      <ellipse cx="548" cy="258" rx="6" ry="10" fill="#0b1220"/>
+    </g>
+
+    <g stroke="#64748b" stroke-width="6" stroke-linecap="round">
+      <path d="M230 176 L230 150"/>
+      <path d="M330 172 L330 148"/>
+    </g>
+    <g fill="#94a3b8">
+      <rect x="216" y="142" width="28" height="10" rx="5"/>
+      <rect x="316" y="140" width="28" height="10" rx="5"/>
+    </g>
+  </g>
+</svg>

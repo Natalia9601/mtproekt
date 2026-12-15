@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141414">
+<title>Інформація для клієнтів — Тюнінг Плюс</title>
+<link rel="icon" type="image/jpeg" href="logo.png.jpeg">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+html {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  background: #f4f4f5;
+  color: #141414;
+  font-family: Manrope, Arial, sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  width: min(1240px, 92%);
+  margin-inline: auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #141414;
+  color: #ffffff;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+.header-inner {
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 0.92;
+  color: #ffffff;
+}
+
+.logo-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ff5e14;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 10px 18px;
+  border-radius: 30px;
+  transition: background-color 0.2s;
+}
+
+.back-btn:hover {
+  background: #ff7a3d;
+}
+
+.page-hero {
+  background: #141414;
+  color: #ffffff;
+  padding: 42px 0;
+  border-bottom: 3px solid #ff5e14;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  color: #ff5e14;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+.page-hero h1 {
+  font-size: clamp(28px, 3.6vw, 44px);
+  margin: 0 0 10px;
+  line-height: 1.1;
+}
+
+.page-hero p {
+  margin: 0;
+  color: #d4d4d8;
+  max-width: 680px;
+  font-size: 15px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 32px;
+  padding: 36px 0 64px;
+  align-items: start;
+}
+
+.side-nav {
+  position: sticky;
+  top: 96px;
+  background: #ffffff;
+  border: 1px solid #e2e2e6;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.side-nav a {
+  padding: 10px 14px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #27272a;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.side-nav a:hover,
+.side-nav a.active {
+  background: #141414;
+  color: #ffffff;
+  border-left: 3px solid #ff5e14;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.info-card {
+  background: #ffffff;
+  border: 1px solid #e2e2e6;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.info-banner {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.info-body {
+  padding: 28px 32px;
+}
+
+.info-body h2 {
+  font-size: 24px;
+  margin: 4px 0 14px;
+  color: #141414;
+}
+
+.info-body p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: #3f3f46;
+}.info-body ul {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  color: #27272a;
+  font-size: 14px;
+}
+
+.info-body li {
+  margin-bottom: 8px;
+}
+
+.highlight-box {
+  background: #f8f8fa;
+  border-left: 4px solid #ff5e14;
+  padding: 14px 18px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #18181b;
+  margin-top: 12px;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.cert-item {
+  background: #181818;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 16px;
+  border-bottom: 3px solid #ff5e14;
+}
+
+.cert-item strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #ff7a3d;
+}
+
+.cert-item span {
+  font-size: 12px;
+  color: #d4d4d8;
+  line-height: 1.5;
+  display: block;
+}
+
+.site-footer {
+  background: #0d0d0d;
+  color: #a1a1aa;
+  text-align: center;
+  padding: 20px 4%;
+  font-size: 12px;
+  border-top: 1px solid #262626;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .side-nav {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .info-banner {
+    height: 170px;
+  }
+
+  .info-body {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">
+      <img class="logo-img" src="logo.png.jpeg" alt="Логотип Тюнінг Плюс">
+      <span>ТЮНІНГ<br>ПЛЮС</span>
+    </a>
+    <a class="back-btn" href="index.html">← Повернутися до магазину</a>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">ІНФОРМАЦІЯ ДЛЯ КЛІЄНТІВ</p>
+    <h1>Умови співпраці, сервіс та гарантії</h1>
+    <p>Усе, що важливо знати про роботу автомагазину та студії автотюнінгу «Тюнінг Плюс» у Хмельницькому.</p>
+  </div>
+</section>
+
+<div class="container layout">
+  <nav class="side-nav" aria-label="Розділи для клієнтів">
+    <a href="#about">Про компанію</a>
+    <a href="#delivery">Доставка і оплата</a>
+    <a href="#privacy">Політика конфіденційності</a>
+    <a href="#warranty">Гарантійні зобов'язання</a>
+    <a href="#returns">Повернення товару</a>
+    <a href="#certificates">Сертифікати</a>
+  </nav>
+
+  <main class="content">
+    <article class="info-card" id="about">
+      <div class="info-body">
+        <p class="eyebrow">01 • ПРО НАС</p>
+        <h2>Про компанію</h2>
+        <p><strong>«Тюнінг Плюс»</strong> у Хмельницькому — це сучасний автомагазин, центр підбору автозапчастин та студія автотюнінгу, розташовані за адресою <strong>вул. Проскурівського Підпілля, 84/1</strong>.</p>
+        <p>Ми допомагаємо автовласникам підбирати надійні комплектуючі для щоденної експлуатації та стильні рішення для доопрацювання автомобіля під конкретну марку, модель і рік випуску.</p>
+        <ul>
+          <li><strong>Автозапчастини та витратні матеріали:</strong> деталі ходової, гальмівної системи, двигуна, мастила, технічні рідини та фільтри.</li>
+          <li><strong>Тюнінг та зовнішній обвіс:</strong> елементи стайлінгу, освітлення, диски й шини, багажні системи, бокси та фаркопи.</li>
+          <li><strong>Автоелектроніка та комфорт:</strong> автозвук, відеореєстратори, навігація, охоронні сигналізації, автохімія та аксесуари для салону.</li>
+          <li><strong>Тюнінгові роботи та консультації:</strong> професійний підбір за VIN-кодом і супровід на кожному етапі встановлення.</li>
+        </ul>
+        <div class="highlight-box">
+          <strong>Адреса:</strong> м. Хмельницький, вул. Проскурівського Підпілля, 84/1 &nbsp;|&nbsp; <strong>Графік роботи:</strong> щодня з 09:00 до 19:00 &nbsp;|&nbsp; <strong>Телефони:</strong> +380 (97) 176-74-25, +380 (67) 622-61-61.
+        </div>
+      </div>
+    </article>
+
+    <article class="info-card" id="delivery">
+      <div class="info-body">
+        <p class="eyebrow">02 • ЛОГІСТИКА ТА РОЗРАХУНОК</p>
+        <h2>Доставка і оплата</h2>
+        <p>Ми дбаємо про те, щоб ви отримали замовлені автозапчастини чи аксесуари максимально швидко та зручним для вас способом.</p>
+        <ul>
+          <li><strong>Самовивіз у Хмельницькому:</strong> отримати та оглянути товар можна безпосередньо в нашому магазині за адресою вул. Проскурівського Підпілля, 84/1 щодня з 09:00 до 19:00.</li>
+          <li><strong>Доставка по Україні:</strong> відправляємо замовлення службами «Нова Пошта» та «Укрпошта» у відділення, поштомат або кур'єром за адресою.</li>
+          <li><strong>Терміни відправки:</strong> товари з наявності відправляються в день оформлення замовлення (при підтвердженні до 16:00) або наступного дня.</li>
+          <li><strong>Способи оплати:</strong> готівкою при самовивозі, безготівковий переказ на рахунок або картку, а також оплата при отриманні (післяплата) у відділенні перевізника.</li>
+        </ul>
+        <div class="highlight-box">
+          Перед відправкою кожна позиція перевіряється на цілісність та відповідність вашому замовленню.
+        </div>
+      </div>
+    </article>
+
+    <article class="info-card" id="privacy">
+      <div class="info-body">
+        <p class="eyebrow">03 • ЗАХИСТ ДАНИХ</p>
+        <h2>Політика конфіденційності</h2>
+        <p>Магазин «Тюнінг Плюс» поважає право кожного клієнта на захист персональних даних і використовує отриману інформацію виключно для якісного обслуговування.</p>
+        <ul>
+          <li><strong>Які дані ми збираємо:</strong> ім'я, контактний номер телефону, дані для доставки та інформацію про автомобіль (марка, модель, рік випуску або VIN-код) для точного підбору деталей.</li>
+          <li><strong>Мета використання:</strong> обробка замовлень, уточнення сумісності запчастин, інформування про статус відправки та надання консультацій.</li>
+          <li><strong>Нерозголошення третім особам:</strong> ми не передаємо та не продаємо ваші контактні дані стороннім організаціям, окрім служб доставки в обсязі, необхідному для отримання посилки.</li>
+          <li><strong>Права користувача:</strong> ви в будь-який момент можете звернутися до нас за телефоном або в месенджерах для уточнення чи видалення ваших контактних даних.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="info-card" id="warranty">
+      <div class="info-body">
+        <p class="eyebrow">04 • НАДІЙНІСТЬ</p>
+        <h2>Гарантійні зобов'язання</h2>
+        <p>Усі товари, представлені в «Тюнінг Плюс», проходять перевірку якості та супроводжуються гарантією від виробника або магазину.</p>
+        <ul>
+          <li><strong>Гарантійний термін:</strong> визначається виробником конкретної деталі, автоелектроніки чи аксесуара та діє з моменту купівлі або отримання товару.</li>
+          <li><strong>Умови дії гарантії:</strong> збереження товарного чека або накладної, відсутність механічних пошкоджень, слідів самостійного втручання чи порушення правил експлуатації.</li>
+          <li><strong>Встановлення на СТО:</strong> для складних технічних вузлів та автоелектроніки рекомендовано встановлення на сертифікованій станції технічного обслуговування.</li>
+        </ul>
+        <div class="highlight-box">
+          У разі виявлення заводського дефекту протягом гарантійного періоду ми оперативно проведемо заміну товару або повернемо кошти.
+        </div>
+      </div>
+    </article>
+
+    <article class="info-card" id="returns">
+      <div class="info-body">
+        <p class="eyebrow">05 • ОБМІН ТА ПОВЕРНЕННЯ</p>
+        <h2>Повернення товару</h2>
+        <p>Відповідно до Закону України «Про захист прав споживачів», ви маєте право обміняти або повернути придбаний товар належної якості протягом <strong>14 календарних днів</strong> з моменту купівлі.</p>
+        <ul>
+          <li><strong>Умови повернення товару належної якості:</strong> товар не використовувався, не встановлювався на автомобіль, збережено його товарний вигляд, заводське пакування, пломби, ярлики та розрахунковий документ.</li>
+          <li><strong>Повернення при отриманні:</strong> будь ласка, оглядайте посилку у відділенні пошти. У разі пошкодження під час транспортування зафіксуйте це актом разом із працівником перевізника.</li>
+          <li><strong>Порядок оформлення:</strong> зв'яжіться з нами за номером <strong>+380 (97) 176-74-25</strong> або зверніться до магазину на вул. Проскурівського Підпілля, 84/1 — ми підкажемо зручний спосіб обміну чи повернення коштів.</li>
+        </ul>
+      </div>
+    </article><article class="info-card" id="certificates">
+      <div class="info-body">
+        <p class="eyebrow">06 • СТАНДАРТИ ЯКОСТІ</p>
+        <h2>Сертифікати</h2>
+        <p>Ми співпрацюємо з офіційними дистриб'юторами та перевіреними брендами автозапчастин, мастил, світлотехніки та тюнінг-компонентів.</p>
+        <div class="cert-grid">
+          <div class="cert-item">
+            <strong>Сертифікати відповідності</strong>
+            <span>Підтверджують безпеку та відповідність комплектуючих технічним регламентам.</span>
+          </div>
+          <div class="cert-item">
+            <strong>Офіційне походження</strong>
+            <span>Оригінальні моторні оливи, фільтри та витратні матеріали з захистом від підробок.</span>
+          </div>
+          <div class="cert-item">
+            <strong>Європейські стандарти</strong>
+            <span>Продукція виробників, сертифікованих за міжнародними системами контролю якості ISO.</span>
+          </div>
+        </div>
+        <div class="highlight-box">
+          За потреби ви можете ознайомитися з супровідною документацією та сертифікатами якості на конкретний товар безпосередньо в нашому магазині або запросити копію у менеджера.
+        </div>
+      </div>
+    </article>
+  </main>
+</div>
+
+<footer class="site-footer">
+  © 2026 Тюнінг Плюс — м. Хмельницький, вул. Проскурівського Підпілля, 84/1. Усі права захищено.
+</footer>
+
+<script>
+const links = document.querySelectorAll(".side-nav a");
+
+function highlightActive() {
+  const hash = window.location.hash || "#about";
+  links.forEach((link) => {
+    link.classList.toggle("active", link.getAttribute("href") === hash);
+  });
+}
+
+window.addEventListener("hashchange", highlightActive);
+highlightActive();
+</script>
+</body>
+</html>
