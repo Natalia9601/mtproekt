@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Сертифікати — Тюнінг Плюс{% endblock %}
+
+{% block content %}
+{% include "core/partials/header.html" %}
+
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">ІНФОРМАЦІЯ ДЛЯ КЛІЄНТІВ</p>
+        <h1>Сертифікати</h1>
+        <p>
+            Підтверджена якість та офіційне походження автотоварів у «Тюнінг
+            Плюс».
+        </p>
+    </div>
+</section>
+
+<main class="container page-main">
+    <article class="info-card">
+        <img
+            class="info-banner"
+            src="{% static 'assets/page-banner.svg' %}"
+            alt="Сертифіковані автотовари Тюнінг Плюс"
+        />
+        <div class="info-body">
+            <h2>Стандарти якості продукції</h2>
+            <p>
+                Ми працюємо виключно з перевіреними постачальниками та офіційними
+                дистриб'юторами автозапчастин, мастил, світлотехніки та аксесуарів.
+            </p>
+            <div class="cert-grid">
+                <div class="cert-item">
+                    <strong>Сертифікати відповідності</strong>
+                    <span
+                        >Підтверджують безпеку, надійність і відповідність продукції
+                        технічним регламентам.</span
+                    >
+                </div>
+                <div class="cert-item">
+                    <strong>Офіційні поставки</strong>
+                    <span
+                        >Оригінальні моторні олива, фільтри та комплектуючі з
+                        маркуванням виробника.</span
+                    >
+                </div>
+                <div class="cert-item">
+                    <strong>Міжнародні стандарти</strong>
+                    <span
+                        >Товари брендів, сертифікованих за європейськими стандартами
+                        контролю якості ISO.</span
+                    >
+                </div>
+            </div>
+            <div class="highlight-box">
+                На вимогу покупця ми надаємо супровідну документацію та сертифікати
+                якості на обраний товар безпосередньо в магазині або надсилаємо в
+                електронному вигляді.
+            </div>
+        </div>
+    </article>
+</main>
+
+<footer class="site-footer">© 2026 Тюнінг Плюс. Усі права захищено.</footer>
+{% endblock %}

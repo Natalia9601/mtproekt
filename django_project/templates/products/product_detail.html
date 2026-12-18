@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ product.name }} — Тюнінг Плюс{% endblock %}
+
+{% block content %}
+{% include "core/partials/header.html" %}
+
+<section class="container section product-detail-section">
+    <div class="product-detail-gallery">
+        {% if product.image %}
+            <img
+                src="{{ product.image.url }}"
+                alt="{{ product.name }}"
+                id="mainProductImage"
+                loading="lazy"
+            />
+        {% else %}
+            <div class="placeholder-image" style="height: 400px;">
+                <svg viewBox="0 0 400 300" aria-hidden="true">
+                    <rect width="400" height="300" fill="#e4e4e7" />
+                    <text x="200" y="150" fill="#999" font-size="14" dominant-baseline="middle">Фото товару</text>
+                </svg>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="product-detail-info">
+        <h1 class="product-detail-name">{{ product.name }}</h1>
+        <p class="product-detail-category">{{ product.get_category_display }}</p>
+        
+        <div class="product-detail-meta">
+            <span class="product-price-large">{{ product.price }} грн</span>
+            {% if product.car_make %}
+                <span class="product-car-make">для {{ product.car_make.name }}</span>
+            {% endif %}
+            {% if product.car_model %}
+                <span class="product-car-model">{{ product.car_model.name }}</span>
+            {% endif %}
+        </div>
+
+        <p class="product-detail-desc">{{ product.description|default:"Опис не доступний" }}</p>
+
+        <div class="product-actions">
+            <button class="add-to-fav-btn {% if product.is_favorite %}active{% endif %}"
+                    data-product-id="{{ product.id }}">
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                    {% if product.is_favorite %}
+                        <path d="M12 21s-6-5.35-6-11a6 6 0 1 1 12 0c0 5.65-6 11-6 11z" />
+                        <circle cx="12" cy="10" r="2.2" />
+                    {% else %}
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    {% endif %}
+                </svg>
+                <span>Обране</span>
+            </button>
+            <button class="add-to-cart-btn" data-product-id="{{ product.id }}">
+                Додати в кошик
+            </button>
+        </div>
+    </div>
+</section>
+
+{% include "core/partials/footer.html" %}
+
+{% block extra_scripts %}
+<script>
+    // Product detail page scripts
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize product detail functionality
+        const favBtn = document.querySelector('.add-to-fav-btn');
+        const cartBtn = document.querySelector('.add-to-cart-btn');
+        
+        if (favBtn) {
+            favBtn.addEventListener('click', function() {
+                this.classList.toggle('active');
+                // Toggle favorite state
+                const isActive = this.classList.contains('active');
+                // Here you would typically make an API call to update the favorite status
+            });
+        }
+        
+        if (cartBtn) {
+            cartBtn.addEventListener('click', function() {
+                // Add to cart functionality
+                const productId = this.getAttribute('data-product-id');
+                alert('Товар додано до кошику (ID: ' + productId + ')');
+            });
+        }
+    });
+</script>
+<script src="{% static 'script.js' %}" defer></script>
+{% endblock %}
+{% endblock %}

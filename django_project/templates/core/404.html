@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}404 — Сторінку не знайдено | Тюнінг Плюс{% endblock %}
+
+{% block content %}
+{% include "core/partials/header.html" %}
+
+<main
+    class="container section"
+    style="padding: 80px 0; text-align: center; min-height: 60vh"
+>
+    <p class="eyebrow brown">ПОМИЛКА 404</p>
+    <h1>Сторінку не знайдено</h1>
+    <p style="max-width: 520px; margin: 12px auto 24px">
+        Можливо, посилання застаріле або сторінку було перенесено. Поверніться
+        на головну або перейдіть до каталогу автотоварів.
+    </p>
+    <a href="{% url 'index' %}" class="pill-button">
+        <span>На головну</span>
+    </a>
+    <a
+        href="{% url 'index' %}#catalog"
+        class="pill-button"
+        style="margin-left: 8px; background: #27272a"
+    >
+        <span>До каталогу</span>
+    </a>
+</main>
+
+<footer class="copyright">
+    © 2026 Тюнінг Плюс • ФОП Малярчук Ірина Володимирівна
+</footer>
+{% endblock %}

@@ -1,0 +1,133 @@
+{% load static %}
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#141414" />
+    <title>{% block title %}Тюнінг Плюс{% endblock %}</title>
+    <meta name="description" content="Автозапчастини, тюнінг та автоаксесуари" />
+    <link rel="icon" type="image/jpeg" src="{% static 'logo.png.jpeg' %}" />
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+</head>
+<body>
+    <a class="skip-link" href="#products">Перейти до товарів</a>
+
+    <div class="product-modal" id="productModal" aria-hidden="true">
+        <div class="product-modal-box" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+            <button type="button" class="product-modal-close" id="closeProductModal" aria-label="Закрити">
+                ✕
+            </button>
+            <div class="product-modal-grid">
+                <div class="product-modal-img-wrap">
+                    <img id="modalProductImg" alt="" title="Натисніть, щоб відкрити картинку" />
+                    <span class="product-modal-hint">Натисніть на фото, щоб збільшити</span>
+                </div>
+                <div class="product-modal-info">
+                    <span class="product-modal-cat" id="modalProductCat"></span>
+                    <h2 id="modalProductTitle"></h2>
+                    <p class="product-modal-fitment" id="modalProductFitment"></p>
+                    <div class="product-modal-price" id="modalProductPrice"></div>
+                    <p class="product-modal-desc" id="modalProductDesc"></p>
+                    <button type="button" class="add-cart" id="modalAddCart">Додати в кошик</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lightbox" id="imageLightbox" aria-hidden="true">
+        <button type="button" class="lightbox-close" id="closeLightbox" aria-label="Закрити фото">
+            ✕
+        </button>
+        <img id="lightboxImg" alt="" />
+    </div>
+
+    <div class="topbar">
+        <div class="container topbar-inner">
+            <span class="top-address">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21s-6-5.35-6-11a6 6 0 1 1 12 0c0 5.65-6 11-6 11z" />
+                    <circle cx="12" cy="10" r="2.2" />
+                </svg>
+                <span>м. Хмельницький, вул. Проскурівського Підпілля, 84/1</span>
+            </span>
+            <a href="tel:+380676226161" class="top-phone">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>+380 (67) 622-61-61</span>
+            </a>
+            <div class="top-links">
+                <button type="button" id="openFav" class="top-action" aria-controls="favPanel">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                    <span>Обране</span> <b id="favCount">0</b>
+                </button>
+                <button type="button" id="openCart" class="top-action" aria-controls="cartPanel">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="9" cy="21" r="1.5" />
+                        <circle cx="20" cy="21" r="1.5" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg>
+                    <span>Кошик</span> <b id="cartCount">0</b>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="#home">
+                <img class="logo-img" src="{% static 'logo.png.jpeg' %}" alt="Логотип Тюнінг Плюс" />
+                <span>ТЮНІНГ<br />ПЛЮС</span>
+            </a>
+            <button type="button" class="mobile-menu" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mainNav">
+                <svg class="ui-icon lg" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+            </button>
+            <nav id="mainNav" aria-label="Основна навігація">
+                <a class="active" href="#home">Головна</a>
+                <a href="#catalog" class="nav-catalog">
+                    <span>Каталог</span>
+                    <svg class="ui-icon sm" viewBox="0 0 24 24" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                </a>
+                <a href="#guide">Підбір</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contacts">Контакти</a>
+            </nav>
+            <form class="search" id="searchForm" role="search">
+                <input id="searchInput" type="search" placeholder="Назва, фірма або артикул..." aria-label="Пошук товарів" autocomplete="off" />
+                <button type="submit" id="searchBtn" aria-label="Знайти">
+                    <svg class="ui-icon md" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                </button>
+            </form>
+            <div class="header-icons">
+                <button type="button" id="headerFav" aria-label="Обране" aria-controls="favPanel">
+                    <svg class="ui-icon md" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                    <sup id="favBubble" hidden>0</sup>
+                </button>
+                <button type="button" id="headerCart" aria-label="Кошик" aria-controls="cartPanel">
+                    <svg class="ui-icon md" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="9" cy="21" r="1.5" />
+                        <circle cx="20" cy="21" r="1.5" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg>
+                    <sup id="cartBubble">0</sup>
+                </button>
+            </div>
+        </div>
+    </header>

@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Каталог товарів — Тюнінг Плюс{% endblock %}
+
+{% block content %}
+{% include "core/partials/header.html" %}
+
+<section class="container section products-section" id="products">
+    <div class="section-title">
+        <div>
+            <p class="eyebrow brown">РЕЗУЛЬТАТИ ПОШУКУ</p>
+            <h2>Популярні товари</h2>
+        </div>
+        <span class="rule"></span>
+        <select id="sortSelect" class="sort-select" aria-label="Сортування товарів">
+            <option value="default">За популярністю</option>
+            <option value="price-asc">Спочатку дешевші</option>
+            <option value="price-desc">Спочатку дорожчі</option>
+            <option value="title-asc">За назвою</option>
+        </select>
+        <span id="resultInfo" class="result-info" aria-live="polite">Каталог товарів</span>
+    </div>
+
+    <div class="brand-refine-bar" id="brandRefineBar">
+        <div class="brand-refine-top">
+            <div class="brand-refine-title">
+                <span>Фірма / бренд у результатах:</span>
+                <strong id="activeBrandLabel">Усі фірми</strong>
+            </div>
+            <div class="brand-refine-controls">
+                <select
+                    id="resultBrandSelect"
+                    class="result-brand-select"
+                    aria-label="Змінити фірму"
+                >
+                    <option value="">Усі фірми</option>
+                </select>
+                <button
+                    type="button"
+                    class="expand-toggle-btn"
+                    id="toggleOtherBrandsBtn"
+                    aria-expanded="false"
+                    aria-controls="otherBrandsPanel"
+                >
+                    Інші бренди
+                </button>
+            </div>
+        </div>
+
+        <div class="brand-chips" id="resultBrandChips"></div>
+
+        <div class="other-brands-panel" id="otherBrandsPanel" hidden>
+            <div class="other-brands-head">
+                <span>Бренди без товарів у поточній вибірці (сховані):</span>
+            </div>
+            <div class="brand-chips" id="otherBrandChips"></div>
+        </div>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+        {% if products %}
+            {% for product in products %}
+            <div class="product-card">
+                <div class="product-image">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy" />
+                    {% else %}
+                        <div class="placeholder-image">
+                            <svg viewBox="0 0 400 300" aria-hidden="true">
+                                <rect width="400" height="300" fill="#e4e4e7" />
+                                <text x="200" y="150" fill="#999" font-size="14" dominant-baseline="middle">Фото товару</text>
+                            </svg>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">{{ product.name }}</h3>
+                    <p class="product-price">{{ product.price }} грн</p>
+                    <span class="product-category">{{ product.get_category_display }}</span>
+                    {% if product.car_make %}
+                        <span class="product-car">для {{ product.car_make.name }}</span>
+                    {% endif %}
+                </div>
+                <button class="product-btn" data-product-id="{{ product.id }}">
+                    Детально
+                </button>
+            </div>
+            {% empty %}
+            <div class="empty-box">
+                <p>Товарів за таким поєднанням фільтрів не знайдено.</p>
+                <button type="button" class="dark-button" data-reset-all>
+                    Показати всі товари
+                </button>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-box">
+                <p>Товарів за таким поєднанням фільтрів не знайдено.</p>
+                <button type="button" class="dark-button" data-reset-all>
+                    Показати всі товари
+                </button>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="empty-box" id="emptyState" hidden>
+    <p>Товарів за таким поєднанням фільтрів не знайдено.</p>
+    <button type="button" class="dark-button" data-reset-all>
+        Показати всі товари
+    </button>
+</div>
+</div>
+</section>
+
+{% include "core/partials/footer.html" %}
+
+{% block extra_scripts %}
+<script src="{% static 'script.js' %}" defer></script>
+{% endblock %}
+{% endblock %}

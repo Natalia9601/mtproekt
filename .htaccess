@@ -1,5 +1,3 @@
-# Тюнінг Плюс — конфігурація Apache
-
 DirectoryIndex index.html
 AddDefaultCharset UTF-8
 ErrorDocument 404 /404.html
@@ -7,7 +5,7 @@ Options -Indexes
 
 # Заборона доступу до службових файлів
 <IfModule mod_authz_core.c>
-  <FilesMatch "^(\.htaccess|\.env|php\.ini|README\.txt)$">
+  <FilesMatch "^(\.htaccess|\.env|php\.ini|README\.txt|DJANGO_BACKEND_NOTE\.md)$">
     Require all denied
   </FilesMatch>
 </IfModule>
@@ -29,6 +27,7 @@ Options -Indexes
   ExpiresByType text/html "access plus 0 seconds"
   ExpiresByType text/css "access plus 7 days"
   ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/javascript "access plus 7 days"
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
   ExpiresByType image/svg+xml "access plus 30 days"
@@ -40,10 +39,14 @@ Options -Indexes
   AddType image/svg+xml .svg
 </IfModule>
 
-# Кешування з підтримкою версій у query-string (?v=...)
+# Чисті URL для .html-сторінок без рекурсії на 404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteCond %{REQUEST_URI} ^/404\.html$ [NC]
+  RewriteRule ^ - [L]
+
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^([^\.]+)$ $1.html [NC,L]
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^([^\.]+)$ $1.html [L]
 </IfModule>
